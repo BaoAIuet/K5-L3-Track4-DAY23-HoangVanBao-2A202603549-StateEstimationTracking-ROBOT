@@ -52,7 +52,7 @@ Mọi hình và số là kết quả **mô phỏng**, không suy ra cho xe hay r
 | Bonus | Observation-centric re-update (OC-SORT) | Re-ID dài hạn bằng thư viện đặc trưng |
 | Thí nghiệm | A. Nhiễu Q × R. B. Thang liên kết. C. Vòng đời. D. Mở | A. Nhiễu Q × R. B. Thang liên kết. C. Vòng đời. D. Mở |
 | Nguồn mã mô phỏng | AI20K-AV-SIM (tác giả: anh Mậu Dũng), MIT, xem [`src/av/NOTICE`](src/av/NOTICE) | Mô phỏng numpy viết riêng cho lab |
-| Tên repo nộp | `K5-<Level>-Track4-DAY23-HoVaTen-MSSV-AV` | `K5-<Level>-Track4-DAY23-HoVaTen-MSSV-ROBOT` |
+| Tên repo nộp | `K5-<Level>-Track4-DAY23-HoVaTen-MSSV-StateEstimationTracking-AV` | `K5-<Level>-Track4-DAY23-HoVaTen-MSSV-StateEstimationTracking-ROBOT` |
 
 Thích xe, LiDAR và "chiếc xe máy sau xe buýt còn đó không" thì chọn **AV**. Thích camera, người đi bộ và "người vừa quay lại có phải người lúc nãy" thì chọn **Robot**. Không nhánh nào dễ hơn hẳn.
 
@@ -92,9 +92,11 @@ Trước checkpoint đầu, chạy `git var GIT_AUTHOR_IDENT`. Nếu Git báo `A
 | 2:15 | Predict D → D tuning → `D --final` |
 | 2:30 | Báo cáo, `verify.py --rerun`, nộp |
 
-Mỗi thí nghiệm chạy dưới 1 phút trên laptop (máy yếu: 2–3 phút). `verify.py --rerun` chạy lại mọi thứ trong vài phút: viết báo cáo trong lúc chờ. Dành **30 phút cuối** cho báo cáo và nộp. Chi tiết và điểm tự kiểm: [CHECKPOINTS](CHECKPOINTS.md).
+Thời gian chạy tùy máy và nhánh. Khi QA chạy song song hai nhánh trên Windows với một CPU logic, B mất khoảng **4 phút trên AV** và **12 phút trên Robot**. Có thể bắt đầu B sớm khi đã xong TODO và dự đoán. Soạn báo cáo từ khi có kết quả A, dành ít nhất **15 phút** cho lượt kiểm cuối và chạy verifier ngay khi đã đủ tệp. Verifier chạy lại mọi lượt D tuning, nên thời gian tăng theo số cấu hình đã thử. [Mốc và câu tự kiểm](CHECKPOINTS.md)
 
 ## Luật chơi
+
+Nếu chọn làm bonus kỹ thuật của nhánh chính, thử trên tuning và chọn cấu hình bonus trước `D --final`. [Xem trần điểm cộng](RUBRIC.md#điểm-cộng-khi-hoàn-thành-cả-hai-nhánh).
 
 Bản đầy đủ: [RULES](RULES.md).
 
@@ -124,3 +126,7 @@ Bản đầy đủ: [RULES](RULES.md).
 | [![](assets/guide-loop.jpg)](docs/guide/index.html#loop) | [![](assets/guide-gate.jpg)](docs/guide/index.html#gate) | [![](assets/guide-assign.jpg)](docs/guide/index.html#assign) |
 
 > Đây là tài liệu hỗ trợ học tập của Track 4. Ngưỡng trong verifier là khuyến nghị cho buổi lab. Metric HOTA / IDF1 / CLEAR trong `src/day23_common/metrics.py` viết lại theo TrackEval và khớp TrackEval trên bộ thử của Coach (dùng SciPy cho phép gán; khi hai cách gán cùng tối ưu, kết quả có thể khác backend khác). Trước khi chấm, tracker bị bỏ qua nếu nó trùng một vật nằm ngoài vùng chấm (giống vùng "ignore" của MOTChallenge).
+
+## Góp ý
+
+[Góp ý bài lab](https://docs.google.com/forms/d/e/1FAIpQLSd8Mh7YkGEn-hnaePgbli4KqJ8-rkzCrFOIjr3YyCcrDs1UHA/viewform)

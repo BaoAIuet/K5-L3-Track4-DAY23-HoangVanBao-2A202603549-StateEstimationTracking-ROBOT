@@ -54,7 +54,7 @@ python run_lab.py predict A --mssv MSSV --text "Tôi đoán HOTA cao nhất ở 
 python run_lab.py A --mssv MSSV                     # rồi B, C (mỗi cái cần predict trước)
 python run_lab.py diagnose --mssv MSSV              # thống kê các lần đổi ID + tệp từng sự kiện
 python run_lab.py view --mssv MSSV --index 1         # seed tuning thứ 2; thêm --density dense nếu muốn
-cp configs/D-example.json configs/my.json          # rồi sửa MỘT khoá (Windows: copy)
+cp configs/D-example.json configs/my.json          # sửa một khóa chính và khóa phụ nếu cần (Windows: copy)
 python run_lab.py predict D --mssv MSSV --text "Giả thuyết: ... vì ..."
 python run_lab.py D --mssv MSSV --config configs/my.json --label thu-1     # chỉ tuning, lặp tuỳ ý
 python run_lab.py D --final --mssv MSSV --label thu-1                     # eval, MỘT lần
@@ -67,13 +67,17 @@ python verify.py --mssv MSSV --rerun
 | | Đổi gì | Lưới | Câu hỏi |
 |---|---|---|---|
 | **A** | nhiễu quá trình `q` × nhiễu đo `r` | 12 cấu hình, `normal` | HOTA tốt nhất ở đâu? NIS ở đó bao nhiêu? |
-| **B** | thang liên kết, mỗi bậc thêm một ý tưởng (dùng q, r chọn ở A) | 6 bậc × `normal` + `dense` | Bậc nào đáng giá nhất, và có giống nhau ở `dense` không? |
+| **B** | so sánh cấu hình liên kết (dùng q, r chọn ở A) | 6 bậc × `normal` + `dense` | Cặp chỉ khác một thành phần nào tăng HOTA nhiều nhất, và có giống nhau ở `dense` không? |
 | **C** | `n_init` × `max_age` | 9 cấu hình | Đổi FP lấy IDSW thế nào? |
-| **D** | bạn chọn một khoá | thử trên tuning, rồi `--final` một lần trên eval, so với cấu hình chọn ở C, cả `normal` và `dense` | giả thuyết của bạn |
+| **D** | một thay đổi chính, kèm khóa phụ nếu C chưa có điều kiện cần | thử trên tuning, rồi `--final` một lần trên eval, so với cấu hình chọn ở C, cả `normal` và `dense` | giả thuyết của bạn |
+
+Ở B, so ByteTrack với ReID riêng hoặc CMC riêng để đo hai tác động từ cùng mốc. Để đo khi bật cả hai, so ReID riêng với ReID + CMC, hoặc CMC riêng với ReID + CMC.
+
+Nếu làm bonus Re-ID dài hạn, thử `reid_memory` trong D tuning trước `D --final`. Thêm `"appearance": true` làm khóa phụ nếu C chưa bật ngoại hình.
 
 Mỗi cấu hình chạy 4 seed tuning (60 s mô phỏng, 600 khung mỗi seed). Runner chọn theo HOTA trung bình trên tuning, rồi chạy cấu hình mặc định và cấu hình chọn trên 4 seed eval (B: mọi bậc).
 
-`diagnose` chia các lần đổi ID theo **khoảng mất dấu**: `swap_0gap` (đổi ngay, thường là hai người cắt nhau), `gap_2_29` (bị che ngắn), `reentry_30plus` (mất hơn 3 s, thường là ra khỏi khung khi robot quay rồi quay lại). Hai **cờ ngữ cảnh** đếm riêng và có thể trùng nhau: `while_turning`, `lookalike` (người mặc giống nhau). Từng sự kiện (seed, giây, ID cũ → ID mới) nằm trong `results/diagnose_tuning_events.csv`. Đây là công cụ chẩn đoán, nên tổng có thể khác cột IDSW một chút.
+`diagnose` chia các lần đổi ID theo **khoảng mất dấu**: `swap_0gap` (đổi ngay, thường là hai người cắt nhau), `gap_2_29` (bị che ngắn), `reentry_30plus` (mất hơn 3 s, thường là ra khỏi khung khi robot quay rồi quay lại). Hai **cờ ngữ cảnh** đếm riêng và có thể trùng nhau: `while_turning`, `lookalike` (người mặc giống nhau). Từng sự kiện (seed, giây, ID cũ → ID mới) nằm trong `results/diagnose_tuning_events.csv`. Khi có 0 sự kiện, tệp chỉ có dòng tiêu đề. Đây là công cụ chẩn đoán, nên tổng có thể khác cột IDSW một chút.
 
 Người ở rìa vùng chấm (gần hơn 1 m, xa hơn 15 m, hoặc tâm ngoài ảnh) mà detector vẫn thấy được **bỏ qua** khi chấm: track trùng họ không bị tính là FP (giống vùng "ignore" của MOTChallenge).
 

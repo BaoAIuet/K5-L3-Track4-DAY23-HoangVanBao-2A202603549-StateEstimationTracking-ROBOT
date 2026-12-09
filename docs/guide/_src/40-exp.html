@@ -152,15 +152,15 @@ $ python run_lab.py A --mssv <i class="ms">MSSV</i></pre>
 
 <section class="board" id="expB" data-sec="s3" data-group="Thí nghiệm" data-title="B · thang liên kết" data-at="110" style="--c:var(--s3);--ct:var(--s3t)">
   <div class="head"><div><div class="kick"><b>14</b>Thí nghiệm B<span class="clk">1:50 → 2:00 · 10′</span></div>
-    <h2>Mỗi bậc thêm đúng một ý tưởng. Bậc nào đáng giá nhất, và có giống nhau ở cảnh đông không?</h2>
-    <p class="lede">Dùng q, r (hoặc σa, σR) đã chọn ở A. Mỗi bậc chạy ở <code>normal</code> và <code>dense</code>; runner chọn trên <code>normal</code>, còn eval chạy <b>mọi</b> bậc để bạn so sánh.</p></div></div>
+    <h2>Cặp chỉ khác một thành phần nào tăng HOTA nhiều nhất?</h2>
+    <p class="lede">Dùng nhiễu đã chọn ở A. Runner chọn trên <code>normal</code> và chạy eval mọi cấu hình ở cả hai mật độ. <span class="rb">Để đo riêng ReID và CMC, so từng cấu hình với ByteTrack. Để đo thêm CMC khi đã có ReID, so ReID riêng với ReID + CMC.</span></p></div></div>
   <div class="body c21">
     <div class="col"><div class="wfig"><svg id="ladFig" viewBox="0 0 860 440" role="img" aria-label="Thang liên kết của thí nghiệm B"></svg></div><p class="small muted" style="margin:0" id="ladCap"></p></div>
     <div class="col">
       <div class="card" id="ladInfo" style="flex:1"></div>
       <pre class="term">$ python run_lab.py predict B --mssv <i class="ms">MSSV</i> --text '…'
 $ python run_lab.py B --mssv <i class="ms">MSSV</i></pre>
-      <div class="todo"><label class="check"><input type="checkbox" data-ck="expB-1"><span>Đã đoán bậc nào tăng HOTA nhiều nhất, và vì sao</span></label><label class="check"><input type="checkbox" data-ck="expB-2"><span>Đã chạy <code>B</code>; chép bảng eval mọi bậc (normal + dense) vào báo cáo</span></label></div>
+      <div class="todo"><label class="check"><input type="checkbox" data-ck="expB-1"><span>Đã dự đoán cặp chỉ khác một thành phần nào tăng HOTA nhiều nhất, và vì sao</span></label><label class="check"><input type="checkbox" data-ck="expB-2"><span>Đã chạy <code>B</code> và đưa bảng eval mọi cấu hình (normal + dense) vào báo cáo</span></label></div>
     </div>
   </div>
 </section>

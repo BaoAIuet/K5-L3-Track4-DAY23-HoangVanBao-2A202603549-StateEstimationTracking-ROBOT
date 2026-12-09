@@ -157,8 +157,8 @@ class Lab:
         with p.open(encoding="utf-8", newline="") as f:
             return list(csv.DictReader(f))
 
-    def write_csv(self, name: str, rows: list[dict]):
-        cols = []
+    def write_csv(self, name: str, rows: list[dict], columns=()):
+        cols = list(columns)
         for r in rows:
             for k in r:
                 if k not in cols:
@@ -337,7 +337,7 @@ class Lab:
                 raise SystemExit(f"{k} chỉ nhận {choices}, nhận {v!r}")
         return ov
 
-    def _d_means(self, res, label, conf, splits, rows):
+    def _d_means(self, res, label, conf, splits, rows, *, quiet=False):
         cfg = self.a.Config(**conf)
         means = {}
         for split in splits:
@@ -347,7 +347,8 @@ class Lab:
                     m = self.evaluate(cfg, s, density)
                     rows.append({"config": label, "split": split, "seed": s, "density": density, **m})
                     ms.append(m)
-                    print(".", end="", flush=True)
+                    if not quiet:
+                        print(".", end="", flush=True)
                 means[f"{label}|{split}|{density}"] = mean_metrics(ms)
         return means
 
@@ -361,16 +362,24 @@ class Lab:
         if not label or not all(ch.isalnum() or ch in "-_" for ch in label) or len(label) > 32 or label == "C-chosen":
             raise SystemExit("--label cần 1–32 ký tự chữ, số, '-' hoặc '_' (khác 'C-chosen'), ví dụ --label q-thap")
         D = res.setdefault("D", {"tuning_runs": []})
+        if D.get("final"):
+            raise SystemExit(f"D --final đã chạy (nhãn {D['final']['label']}, {D['final']['time']}). Eval chỉ chạy một lần.")
         base = dict(res["C"]["chosen_config"])
         keys = self.a.SUMMARY_KEYS
         if not final:
-            ov = self.read_overrides(cfg_path)
+            if not cfg_path:
+                raise SystemExit("D cần --config configs/ten-tep.json khi chạy tuning.")
+            p = Path(cfg_path).resolve()
+            if not p.is_relative_to((self.here / "configs").resolve()) or p.suffix.lower() != ".json":
+                raise SystemExit("D cần tệp .json trong thư mục configs/ của nhánh đang chạy.")
+            cfg_file = p.relative_to(self.here.resolve()).as_posix()
+            ov = self.read_overrides(p)
             rows = []
             means = self._d_means(res, "C-chosen", base, ["tuning"], rows)
             means.update(self._d_means(res, label, {**base, **ov}, ["tuning"], rows))
             print()
-            D["tuning_runs"].append({"label": label, "overrides": ov, "means": means, "time": now(),
-                                     "solution_sha": self.solution_sha()})
+            D["tuning_runs"].append({"label": label, "config_file": cfg_file, "base_config": base,
+                                     "overrides": ov, "means": means, "time": now(), "solution_sha": self.solution_sha()})
             old = []
             p = self.res_dir / "D_tuning.csv"
             if p.exists():
@@ -385,19 +394,22 @@ class Lab:
             print(f"Chỉ là số tuning. Khi đã chọn xong một nhãn: python run_lab.py D --final --mssv {mssv} --label <nhãn>"
                   " (eval chạy đúng một lần).")
             return 0
-        if D.get("final"):
-            raise SystemExit(f"D --final đã chạy (nhãn {D['final']['label']}, {D['final']['time']}). Eval chỉ chạy một lần.")
         tried = [r for r in D["tuning_runs"] if r["label"] == label]
         if not tried:
             raise SystemExit(f"Chưa có lần thử tuning nào tên {label!r}. Các nhãn đã thử: {sorted({r['label'] for r in D['tuning_runs']})}")
         run = tried[-1]
+        cfg_file = run.get("config_file")
+        if cfg_file and self.read_overrides(self.here / cfg_file) != run["overrides"]:
+            raise SystemExit(f"{cfg_file} đã đổi sau tuning. Chạy lại tuning với cấu hình bạn sẽ nộp.")
         rows = []
         means = dict(run["means"])
         means.update(self._d_means(res, "C-chosen", base, ["eval"], rows))
         means.update(self._d_means(res, label, {**base, **run["overrides"]}, ["eval"], rows))
         print()
-        D["final"] = {"label": label, "overrides": run["overrides"], "means": means, "time": now(),
+        D["final"] = {"label": label, "base_config": base, "overrides": run["overrides"], "means": means, "time": now(),
                       "solution_sha": self.solution_sha()}
+        if cfg_file:
+            D["final"]["config_file"] = cfg_file
         self.write_csv("D", rows)
         self.save(res)
         self.log("D --final", f"ok; {label}")
@@ -410,10 +422,13 @@ class Lab:
     def chosen_for_tools(self, res):
         D = res.get("D") or {}
         if D.get("final"):
-            return {**res["C"]["chosen_config"], **D["final"]["overrides"]}, f"D {D['final']['label']}"
+            final = D["final"]
+            base = final.get("base_config", res["C"]["chosen_config"])
+            return {**base, **final["overrides"]}, f"D {final['label']}"
         if D.get("tuning_runs"):
             last = D["tuning_runs"][-1]
-            return {**res["C"]["chosen_config"], **last["overrides"]}, f"D {last['label']} (tuning)"
+            base = last.get("base_config", res["C"]["chosen_config"])
+            return {**base, **last["overrides"]}, f"D {last['label']} (tuning)"
         for name in ("C", "B", "A"):
             if name in res:
                 return res[name]["chosen_config"], name
@@ -432,8 +447,7 @@ class Lab:
             events += [{"seed": s, **ev} for ev in d.pop("_events", [])]
             rows.append({"seed": s, "split": split, "density": density, **d})
         self.write_csv(f"diagnose_{split}", rows)
-        if events:
-            self.write_csv(f"diagnose_{split}_events", events)
+        self.write_csv(f"diagnose_{split}_events", events, ("seed", *self.a.DIAGNOSE_EVENT_COLUMNS))
         self.log(f"diagnose {split}", f"ok; cấu hình {src}")
         print(f"Nguyên nhân mất ID (cấu hình {src}, {split}, {density}):")
         keys = [k for k in rows[0] if k not in ("seed", "split", "density")]

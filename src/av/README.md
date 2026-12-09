@@ -50,7 +50,7 @@ python run_lab.py predict A --mssv MSSV --text "Tôi đoán HOTA cao nhất ở 
 python run_lab.py A --mssv MSSV                    # rồi B, C
 python run_lab.py diagnose --mssv MSSV
 python run_lab.py view --mssv MSSV                 # trình xem 3D AI20K-AV-SIM, offline
-cp configs/D-example.json configs/my.json          # rồi sửa MỘT khoá (Windows: copy)
+cp configs/D-example.json configs/my.json          # sửa một khóa chính và khóa phụ nếu cần (Windows: copy)
 python run_lab.py predict D --mssv MSSV --text "Giả thuyết: ... vì ..."
 python run_lab.py D --mssv MSSV --config configs/my.json --label thu-1     # chỉ tuning, lặp tuỳ ý
 python run_lab.py D --final --mssv MSSV --label thu-1                     # eval, MỘT lần
@@ -64,10 +64,12 @@ python verify.py --mssv MSSV --rerun
 | **A** | `sigma_a` (m/s²) × `r_scale` (nhân **độ lệch chuẩn** của R: σR×2 = phương sai ×4) | 12 cấu hình | NIS và HOTA có cùng chỉ một hướng không? |
 | **B** | thang liên kết (dùng nhiễu chọn ở A): Euclid → Mahalanobis → Hungarian → ByteTrack | 5 bậc × `normal` + `dense` | Bậc nào đáng giá? Mahalanobis có còn hơn Euclid khi R đã chỉnh đúng? |
 | **C** | `n_init` × `max_age` | 9 cấu hình | Xe buýt dừng 7 s: giữ track bao lâu là đủ, bao lâu là quá? |
-| **D** | bạn chọn một khoá | thử trên tuning, rồi `--final` một lần trên eval, so với cấu hình chọn ở C, `normal` và `dense` | giả thuyết của bạn |
+| **D** | một thay đổi chính, kèm khóa phụ nếu C chưa có điều kiện cần | thử trên tuning, rồi `--final` một lần trên eval, so với cấu hình chọn ở C, `normal` và `dense` | giả thuyết của bạn |
+
+Ví dụ, để thử `euclid_gate`, thêm `"cost": "euclid"` làm khóa phụ nếu C chưa dùng Euclid. Nếu làm bonus ORU, thử `oru: true` trong D tuning trước `D --final`.
 
 Vật được chấm khi ở phía trước 2–50 m và lệch ngang dưới 10 m. Vật LiDAR thấy được nhưng nằm ngoài vùng đó được **bỏ qua**: track trùng chúng không bị tính là FP. Similarity = max(0, 1 − d / 4 m). MOTA và IDF1 coi một track "trúng" khi tâm cách ≤ 2 m (similarity ≥ 0.5, giống nuScenes); HOTA quét ngưỡng α từ 0.05 tới 0.95, tức khoảng cách từ 3.8 m xuống 0.2 m.
 
 Xe trong kịch bản tuân theo một luật bám xe đơn giản (giữ khoảng cách, không lấn sang khi có xe bên cạnh), nên không có hai vật chồng lên nhau; thỉnh thoảng hai xe máy sát nhau trong vài khung ở mật độ `dense`.
 
-`diagnose` chia các lần đổi ID theo khoảng mất dấu (`swap_0gap`, `gap_2_10`, `gap_11plus`) và theo loại vật (`bike`, `car_bus`); hai cờ ngữ cảnh đếm riêng, có thể trùng: `pair_bikes` (cặp xe máy song song), `after_occlusion` (vật vừa bị che ≥ 50 %). Từng sự kiện nằm trong `results/diagnose_tuning_events.csv`.
+`diagnose` chia các lần đổi ID theo khoảng mất dấu (`swap_0gap`, `gap_2_10`, `gap_11plus`) và theo loại vật (`bike`, `car_bus`); hai cờ ngữ cảnh đếm riêng, có thể trùng: `pair_bikes` (cặp xe máy song song), `after_occlusion` (vật vừa bị che ≥ 50 %). Từng sự kiện nằm trong `results/diagnose_tuning_events.csv`. Khi có 0 sự kiện, tệp chỉ có dòng tiêu đề.

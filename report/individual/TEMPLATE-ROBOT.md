@@ -32,7 +32,7 @@ Một TODO bạn thấy khó nhất, và lỗi đầu tiên bạn mắc ở đó
 |---|---:|---:|---:|---:|
 | <!-- điền mọi bậc từ results.json → B.eval_means --> | | | | |
 
-- Bậc tăng HOTA nhiều nhất và cơ chế: <!-- điền -->
+- Cặp B chỉ khác một thành phần tăng HOTA nhiều nhất và cơ chế (ví dụ ByteTrack → CMC riêng hoặc ReID riêng → ReID + CMC): <!-- điền -->
 - Hungarian so với greedy: chênh bao nhiêu, và vì sao chỉ chừng đó (gợi ý: sau gate, mỗi hàng còn bao nhiêu ứng viên?): <!-- điền -->
 - `dense` có đổi kết luận không: <!-- điền -->
 
@@ -48,7 +48,7 @@ Một TODO bạn thấy khó nhất, và lỗi đầu tiên bạn mắc ở đó
 Bảng `diagnose` (tổng 4 seed tuning, các cột swap_0gap / gap_2_29 / reentry_30plus / while_turning / lookalike): <!-- điền -->
 
 - Loại đổi ID nhiều nhất và giải thích: <!-- điền -->
-- Một ví dụ cụ thể (seed, giây, ID cũ → ID mới) xem trong trình xem, kèm ảnh nếu có: <!-- điền -->
+- Một ví dụ cụ thể (seed, giây, ID cũ → ID mới) xem trong trình xem. Nếu có 0 lần đổi ID, ghi số 0 và mô tả một tình huống có nguy cơ đổi ID trong trình xem: <!-- điền -->
 - Tracker cần thêm thông tin gì để sửa lỗi này (không cần cài đặt): <!-- điền -->
 
 ## 6. Thí nghiệm D (mở)
