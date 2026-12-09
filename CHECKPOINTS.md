@@ -11,11 +11,11 @@ Mỗi mốc có một câu tự kiểm. Trả lời được trong một câu l�
 | 1:05 | **TODO 5–6** vòng đời, ByteTrack | `-k "todo5 or todo6"` | Vì sao detection điểm thấp không được mở track mới? |
 | 1:20 | **Dự đoán A → chạy A** (nhiễu Q × R) | `python run_lab.py predict A --mssv 20241234 --text "Tôi đoán ... vì ..."` rồi `python run_lab.py A --mssv 20241234` | NIS của cấu hình được chọn khác số chiều phép đo (AV: 2, Robot: 4) bao nhiêu? HOTA và NIS có chọn cùng một ô không? |
 | 1:35 | **TODO 7–8** (Robot: ngoại hình, CMC. AV: kiểm NIS) | `-k "todo7 or todo8"` | Robot: robot quay 0.05 rad, ảnh dời khoảng bao nhiêu pixel? AV: NIS trung bình 2.6 với phép đo 2 chiều nghĩa là gì? |
-| 1:50 | **Dự đoán B → chạy B** (chuỗi cấu hình ghép cặp) | `predict B` rồi `B` | Bậc nào tăng HOTA nhiều nhất? Có khớp dự đoán không? |
+| 1:50 | **Dự đoán B → chạy B** (bắt đầu sớm nếu xong TODO) | `predict B` rồi `B` | Cặp chỉ khác một thành phần nào tăng HOTA nhiều nhất? Có khớp dự đoán không? |
 | 2:00 | **Dự đoán C → chạy C** (vòng đời) | `predict C` rồi `C` | `n_init` nhỏ đổi FP và IDSW thế nào? |
-| 2:05 | Phân tích các lần đổi ID còn lại | `diagnose --mssv …`, rồi `view --mssv … --index 0` | Nhóm nào nhiều nhất? Mở một dòng của `results/diagnose_tuning_events.csv` trong trình xem. |
-| 2:15 | **Dự đoán D → thử D → chốt D** (mở) | `cp configs/D-example.json configs/my.json`, sửa một khoá; `predict D`; `D --config configs/my.json --label thu-1` (lặp tuỳ ý trên tuning); `D --final --label thu-1` | Một thay đổi chính, một giả thuyết, một cơ chế. Eval chỉ chạy một lần. |
-| 2:30 | Báo cáo, kiểm cuối | `python verify.py --mssv … --rerun` | 0 `FAIL`. |
+| 2:05 | Phân tích các lần đổi ID còn lại | `diagnose --mssv …`, rồi `view --mssv … --index 0` | Nhóm nào nhiều nhất? Mở một sự kiện trong trình xem. Nếu có 0 sự kiện, chọn một tình huống có nguy cơ đổi ID. |
+| 2:15 | **Dự đoán D → thử D → chốt D** (mở) | `cp configs/D-example.json configs/my.json`, đặt một thay đổi chính và thêm khóa phụ nếu cần; `predict D`; `D --config configs/my.json --label thu-1` (lặp tuỳ ý trên tuning); `D --final --label thu-1` | Một thay đổi chính, một giả thuyết, một cơ chế. Chỉ thêm khóa phụ nếu C chưa có điều kiện cần. Eval chỉ chạy một lần. |
+| 2:30 | Báo cáo, kiểm cuối | `python verify.py --mssv … --rerun` | Đủ tệp, 0 `FAIL`. Dành ít nhất 15 phút cho lượt kiểm cuối. |
 
 **Kẹt quá 10 phút ở một TODO?** Đọc lại docstring, chạy đúng test của TODO đó với `-x -vv`, in kích thước mảng. Vẫn kẹt thì hỏi Coach, kèm dòng test đỏ.
 
@@ -26,4 +26,4 @@ Mỗi mốc có một câu tự kiểm. Trả lời được trong một câu l�
 - `new_thresh`, `high`, `low`: ngưỡng điểm của ByteTrack.
 - AV: `cost: "euclid"` với `euclid_gate` khác nhau, so với Mahalanobis khi R đã chỉnh đúng và khi chưa.
 - Robot: `min_iou` thấp hơn khi người đi nhanh ở gần camera.
-- Bonus của nhánh (ORU / re-ID dài hạn).
+- Bonus tùy chọn của nhánh (ORU hoặc Re-ID dài hạn). Nếu chọn, chạy tuning với bonus trước `D --final`.

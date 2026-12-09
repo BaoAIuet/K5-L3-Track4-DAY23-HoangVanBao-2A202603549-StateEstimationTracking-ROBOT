@@ -351,7 +351,7 @@ svg text.lab{fill:var(--ink3)}
       </div>
       <div style="display:flex;gap:.6em;align-items:center"><span class="muted small">3 · Hệ điều hành</span><div class="seg" id="osSeg"></div></div>
       <pre class="term" id="setupCmd"></pre>
-      <div class="callout"><b class="k">Tên fork</b><span class="small">Đặt tên theo quy tắc nộp bài ngay khi fork, ví dụ <code id="repoEx">K5-L3-Track4-DAY23-HoVaTen-MSSV-ROBOT</code>. Fork của repo public cũng là public. Trang <a href="#submit" data-go="submit">Nộp bài</a> có ô dựng tên.</span></div>
+      <div class="callout"><b class="k">Tên fork</b><span class="small">Đặt tên theo quy tắc nộp bài ngay khi fork, ví dụ <code id="repoEx">K5-L3-Track4-DAY23-HoVaTen-MSSV-StateEstimationTracking-ROBOT</code>. Fork của repo public cũng là public. Trang <a href="#submit" data-go="submit">Nộp bài</a> có ô dựng tên.</span></div>
     </div>
     <div class="col">
       <span class="lbl">Bạn sẽ thấy (đầu ra của <code>check</code>)</span>
@@ -794,15 +794,15 @@ $ python run_lab.py A --mssv <i class="ms">MSSV</i></pre>
 
 <section class="board" id="expB" data-sec="s3" data-group="Thí nghiệm" data-title="B · thang liên kết" data-at="110" style="--c:var(--s3);--ct:var(--s3t)">
   <div class="head"><div><div class="kick"><b>14</b>Thí nghiệm B<span class="clk">1:50 → 2:00 · 10′</span></div>
-    <h2>Mỗi bậc thêm đúng một ý tưởng. Bậc nào đáng giá nhất, và có giống nhau ở cảnh đông không?</h2>
-    <p class="lede">Dùng q, r (hoặc σa, σR) đã chọn ở A. Mỗi bậc chạy ở <code>normal</code> và <code>dense</code>; runner chọn trên <code>normal</code>, còn eval chạy <b>mọi</b> bậc để bạn so sánh.</p></div></div>
+    <h2>Cặp chỉ khác một thành phần nào tăng HOTA nhiều nhất?</h2>
+    <p class="lede">Dùng nhiễu đã chọn ở A. Runner chọn trên <code>normal</code> và chạy eval mọi cấu hình ở cả hai mật độ. <span class="rb">Để đo riêng ReID và CMC, so từng cấu hình với ByteTrack. Để đo thêm CMC khi đã có ReID, so ReID riêng với ReID + CMC.</span></p></div></div>
   <div class="body c21">
     <div class="col"><div class="wfig"><svg id="ladFig" viewBox="0 0 860 440" role="img" aria-label="Thang liên kết của thí nghiệm B"></svg></div><p class="small muted" style="margin:0" id="ladCap"></p></div>
     <div class="col">
       <div class="card" id="ladInfo" style="flex:1"></div>
       <pre class="term">$ python run_lab.py predict B --mssv <i class="ms">MSSV</i> --text '…'
 $ python run_lab.py B --mssv <i class="ms">MSSV</i></pre>
-      <div class="todo"><label class="check"><input type="checkbox" data-ck="expB-1"><span>Đã đoán bậc nào tăng HOTA nhiều nhất, và vì sao</span></label><label class="check"><input type="checkbox" data-ck="expB-2"><span>Đã chạy <code>B</code>; chép bảng eval mọi bậc (normal + dense) vào báo cáo</span></label></div>
+      <div class="todo"><label class="check"><input type="checkbox" data-ck="expB-1"><span>Đã dự đoán cặp chỉ khác một thành phần nào tăng HOTA nhiều nhất, và vì sao</span></label><label class="check"><input type="checkbox" data-ck="expB-2"><span>Đã chạy <code>B</code> và đưa bảng eval mọi cấu hình (normal + dense) vào báo cáo</span></label></div>
     </div>
   </div>
 </section>
@@ -850,7 +850,7 @@ $ python run_lab.py C --mssv <i class="ms">MSSV</i></pre>
       <span class="lbl">Dán một dòng của diagnose_tuning_events.csv</span>
       <textarea class="txt" id="dgLine" spellcheck="false"></textarea>
       <div class="card" id="dgOut" style="flex:1"></div>
-      <div class="todo"><label class="check"><input type="checkbox" data-ck="diag-1"><span>Có <code>results/diagnose_tuning.csv</code> và tệp sự kiện</span></label><label class="check"><input type="checkbox" data-ck="diag-2"><span>Chọn một sự kiện cụ thể cho báo cáo mục 5</span></label></div>
+      <div class="todo"><label class="check"><input type="checkbox" data-ck="diag-1"><span>Có <code>results/diagnose_tuning.csv</code> và tệp sự kiện</span></label><label class="check"><input type="checkbox" data-ck="diag-2"><span>Chọn một sự kiện cho báo cáo mục 5. Nếu có 0 sự kiện, nộp tệp chỉ có tiêu đề và phân tích một tình huống có nguy cơ đổi ID trong trình xem</span></label></div>
     </div>
   </div>
 </section>
@@ -914,10 +914,12 @@ $ python run_lab.py C --mssv <i class="ms">MSSV</i></pre>
     #expD .flow b{display:block;font-family:var(--f-mono);font-size:1em;color:var(--c)}
   </style>
   <div class="head"><div><div class="kick"><b>19</b>Thí nghiệm D (mở)<span class="clk">2:15 → 2:30 · 15′</span></div>
-    <h2>Một giả thuyết, một khoá. Thử trên tuning bao nhiêu lần cũng được. <code>--final</code> một lần.</h2></div></div>
+    <h2>Một giả thuyết, một thay đổi chính. Thử trên tuning rồi chạy <code>--final</code> một lần.</h2>
+    <p class="lede">Dùng tên tệp riêng khi thử cấu hình khác. Giữ tệp JSON của nhãn sẽ chốt trong <code>configs/</code>. Nếu làm <a href="#bonus" data-go="bonus">bonus kỹ thuật</a>, thử và chọn cấu hình bonus trước khi chốt.</p></div></div>
   <div class="body c112">
     <div class="col">
-      <span class="lbl">1 · Chọn một khoá của Config</span>
+      <span class="lbl">1 · Chọn thay đổi chính trong Config</span>
+      <p class="small muted">Thêm một khóa phụ nếu cấu hình C chưa có điều kiện cần để thay đổi chính hoạt động.</p>
       <div class="keys" id="dKeys"></div>
       <div class="card small" id="dKeyInfo"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6em">
@@ -982,12 +984,13 @@ $ python run_lab.py C --mssv <i class="ms">MSSV</i></pre>
     #verify .vl .src{font:calc(var(--u)*.85) var(--f-mono);color:var(--ink3);display:block;margin-bottom:.2em;word-break:break-word}
     #verify .vout{overflow:auto;min-height:0;flex:1}
   </style>
-  <div class="head"><div><div class="kick"><b>21</b>Tái lập · 10 điểm<span class="clk">2:30 → bấm trước khi viết báo cáo</span></div>
+  <div class="head"><div><div class="kick"><b>21</b>Tái lập · 10 điểm<span class="clk">2:30 · chạy khi đã có đủ tệp và báo cáo</span></div>
     <h2>Dán đầu ra của verify. Mỗi dòng FAIL / WARN được giải nghĩa kèm việc cần làm.</h2></div></div>
   <div class="body c2">
     <div class="col">
       <pre class="term">$ cd src/<i class="bdir">robot</i>
 $ python verify.py --mssv <i class="ms">MSSV</i> --rerun</pre>
+      <p class="small muted">Lệnh đối chiếu từng dòng CSV A–C, mọi lượt D tuning và eval của nhãn đã chốt ở cả hai mật độ. Nếu thiếu tệp hoặc CSV sai định dạng, dòng FAIL chỉ rõ tệp cần kiểm tra.</p>
       <textarea class="txt" id="vfIn" spellcheck="false" placeholder="Dán toàn bộ đầu ra của verify.py vào đây (chỉ xử lý trong trình duyệt)"></textarea>
       <div class="btns"><button class="btn ghost" id="vfSample" type="button">ví dụ đầu ra</button><button class="btn ghost" id="vfClear" type="button">xoá</button><span class="small muted">FAIL = phải sửa · WARN = giải thích trong báo cáo</span></div>
     </div>
@@ -1008,7 +1011,9 @@ $ python verify.py --mssv <i class="ms">MSSV</i> --rerun</pre>
         <span class="muted">Họ tên</span><input class="txt" id="snName" type="text" placeholder="Nguyễn Văn An" spellcheck="false">
       </div>
       <div class="card"><div class="rn" id="snRepo"></div><p class="small muted" style="margin:.3em 0 0">Họ tên viết liền, không dấu. Báo cáo: <code id="snRep"></code></p></div>
-      <pre class="term">$ git add src/<i class="bdir">robot</i> report/individual
+      <p class="small muted">Nếu đang ở thư mục nhánh sau khi chạy verifier, quay về gốc repo trước khi chạy <code>git add</code>.</p>
+      <pre class="term">$ cd ../..     <span class="d"># từ src/av hoặc src/robot</span>
+$ git add src/<i class="bdir">robot</i> report/individual
 $ git status    <span class="d"># kiểm: không có view_*.html, không có .venv</span>
 $ git commit -m "Day 23 <i class="bup">ROBOT</i>"
 $ git push origin HEAD</pre>
@@ -1024,14 +1029,14 @@ $ git push origin HEAD</pre>
         <label class="check"><input type="checkbox" data-ck="sub-2"><span>Nộp URL vào mục Day 23 Track 4 trên LMS theo thông báo của Key Coach</span></label>
         <label class="check"><input type="checkbox" data-ck="sub-3"><span>Không có token, mật khẩu, khoá API trong repo</span></label>
       </div>
-      <div class="callout"><b class="k">Làm cả hai nhánh?</b><span class="small">Cùng fork, cùng MSSV, cùng tệp báo cáo. Chạy verify ở <b>cả hai</b> thư mục, thêm mục <code># Nhánh phụ</code> ở cuối báo cáo. Xem trang cuối.</span></div>
+      <div class="callout"><b class="k">Làm cả hai nhánh?</b><span class="small">Cùng fork, cùng MSSV và tệp báo cáo. Thêm mục <code># Nhánh phụ</code> ở cuối báo cáo, chạy verifier ở <b>cả hai</b> thư mục và thêm cả hai thư mục nhánh khi commit.</span></div>
     </div>
   </div>
 </section>
 
 <section class="board" id="bonus" data-sec="s5" data-group="Báo cáo và nộp" data-title="Bonus, nhánh phụ, đọc thêm" style="--c:var(--k);--ct:var(--kt)">
-  <div class="head"><div><div class="kick"><b>23</b>Tuỳ chọn · sau khi nhánh chính không còn FAIL</div>
-    <h2>Còn thời gian? Một bonus của nhánh, hoặc chạy nhánh kia để so sánh.</h2></div></div>
+  <div class="head"><div><div class="kick"><b>23</b>Tuỳ chọn · bonus kỹ thuật chọn trước khi chốt D</div>
+    <h2>Thử bonus trong D tuning hoặc làm thêm nhánh còn lại.</h2></div></div>
   <div class="body c3">
     <div class="col">
       <div class="card rb"><span class="lbl">Bonus Robot · +10 · reid_lookup</span>
@@ -1042,15 +1047,15 @@ $ git push origin HEAD</pre>
         <p class="small">Sau một quãng bị che, quay lại trạng thái ngay sau lần update cuối và chạy lại từng bước với phép đo ảo nằm trên đoạn thẳng nối phép đo cũ và mới.</p>
         <p class="small">Bật trong D: <code>{"oru": true}</code>. Đo trên tuning và eval; gợi ý: quãng bị che thực tế dài bao nhiêu bước?</p>
         <pre class="term">$ python -m pytest -q tests -k bonus</pre></div>
-      <p class="small muted">Bonus tối đa +10; điểm cuối không quá 100.</p>
+      <p class="small muted">Điểm bonus kỹ thuật và điểm nhánh phụ cộng lại tối đa +10.</p>
     </div>
     <div class="col">
       <div class="card"><span class="lbl">Nhánh phụ · tối đa +10</span>
         <table class="mini"><tr><th>Mục</th><th>Điểm</th></tr>
           <tr><td><code>verify.py --rerun</code> ở nhánh phụ không còn FAIL</td><td class="n">5</td></tr>
           <tr><td>Mục <code># Nhánh phụ</code> cuối báo cáo, số khớp tệp kết quả</td><td class="n">3</td></tr>
-          <tr><td>Một đoạn: vì sao thang B của hai nhánh tăng ở những bậc khác nhau (trích ít nhất một số mỗi nhánh)</td><td class="n">2</td></tr></table>
-        <p class="small muted" style="margin:.4em 0 0">Chỉ xét khi nhánh chính không còn FAIL. Điểm cuối = min(100, nhánh chính + điểm cộng).</p>
+          <tr><td>So sánh cặp B cải thiện nhất ở mỗi nhánh, giữ các thành phần khác cố định (trích ít nhất một số mỗi nhánh)</td><td class="n">2</td></tr></table>
+        <p class="small muted" style="margin:.4em 0 0">Chỉ xét khi nhánh chính không còn FAIL. Điểm cộng = min(10, bonus kỹ thuật + điểm nhánh phụ). Điểm cuối = min(100, điểm cơ bản nhánh chính + điểm cộng).</p>
         <button class="btn ghost" id="swapBr" type="button" style="margin-top:.5em">Xem hướng dẫn cho nhánh <span class="other">AV</span> →</button></div>
     </div>
     <div class="col">
@@ -1258,7 +1263,7 @@ Python 3.x · NumPy 2.x · … · nhánh ${S.br}
 Seed tuning ${seeds}
 ${TODOS[S.br].map((t,i)=>`  TODO ${i+1} ${t}: <span class="y">chưa làm</span>`).join("\n")}
 Cài đặt OK. TODO 'chưa làm' là bình thường lúc mới bắt đầu: viết từng TODO rồi chạy test của nó.`;
-    $("#repoEx").textContent=`K5-${S.lvl}-Track4-DAY23-HoVaTen-${M()}-${S.br.toUpperCase()}`})})();
+    $("#repoEx").textContent=`K5-${S.lvl}-Track4-DAY23-HoVaTen-${M()}-StateEstimationTracking-${S.br.toUpperCase()}`})})();
 
 /* ================= rhythm ================= */
 (function(){const svg=$("#rhythmSvg");arrowDefs(svg,"rhA","fi");
@@ -1569,7 +1574,7 @@ Cài đặt OK. TODO 'chưa làm' là bình thường lúc mới bắt đầu: v
     B:{robot:["Tôi đoán bậc ___ tăng HOTA nhiều nhất ở normal, vì trong sảnh ___.","Ở dense, bậc ___ sẽ quan trọng hơn vì ___."],av:["Tôi đoán bậc ___ tăng HOTA nhiều nhất ở normal, vì trên đường ___.","Mahalanobis so với Euclid khi R đã chỉnh ở A sẽ ___, vì ___."]},
     C:{robot:["Tôi đoán n_init nhỏ làm FP ___ và IDSW ___, vì ___.","max_age ___ khung là đủ vì người bị che thường ___."],av:["Tôi đoán n_init nhỏ làm FP ___ (bóng ma, biển báo) vì ___.","Xe buýt dừng 7 s nên max_age ___ sẽ ___ IDSW, vì ___."]},
     D:{robot:["Giả thuyết: đổi ___ từ ___ thành ___ sẽ làm ___ (metric) ___ trên tuning normal và dense, vì ___."],av:["Giả thuyết: đổi ___ từ ___ thành ___ sẽ làm ___ (metric) ___ trên tuning normal và dense, vì ___."]}};
-  const ABOUT={A:"Đổi nhiễu quá trình và nhiễu đo. Runner chọn ô theo HOTA trung bình 4 seed tuning; bạn đoán cả HOTA lẫn NIS.",B:"Thang liên kết: mỗi bậc thêm một ý tưởng (dùng nhiễu chọn ở A). Đoán bậc nào tăng nhiều nhất, và cảnh đông có đổi kết luận không.",C:"n_init × max_age. Đoán đánh đổi giữa FP (bóng ma được xác nhận) và IDSW (track bị xoá quá sớm hoặc giữ quá lâu).",D:"Một giả thuyết của riêng bạn, một khoá Config. Ghi trước lần thử D đầu tiên."};
+  const ABOUT={A:"Đổi nhiễu quá trình và nhiễu đo. Runner chọn ô theo HOTA trung bình 4 seed tuning; bạn đoán cả HOTA lẫn NIS.",B:"So sánh các cấu hình liên kết với nhiễu chọn ở A. Đoán cặp chỉ khác một thành phần nào tăng HOTA nhiều nhất, và cảnh đông có đổi kết luận không.",C:"n_init × max_age. Đoán đánh đổi giữa FP (bóng ma được xác nhận) và IDSW (track bị xoá quá sớm hoặc giữ quá lâu).",D:"Một giả thuyết của riêng bạn, một thay đổi chính trong Config. Ghi trước lần thử D đầu tiên."};
   seg($("#prExp"),[["A","A"],["B","B"],["C","C"],["D","D"]],ex,k=>{saved[ex]=ta.value;store.set("pred",saved);ex=k;ta.value=saved[ex]||"";render()});
   ta.value=saved[ex]||"";ta.addEventListener("input",()=>{saved[ex]=ta.value;store.set("pred",saved);render()});
   function render(){const t=ta.value.trim(),f=fold(t);
@@ -1703,7 +1708,7 @@ Cài đặt OK. TODO 'chưa làm' là bình thường lúc mới bắt đầu: v
       g.onclick=()=>{sel=ri;draw()}});
       if(li<LV.length-1)el("line",{x1:58,x2:58,y1:y-1,y2:y-gap+1,class:"si","stroke-width":2,"marker-end":"url(#mk-ldA)"},svg)});
     $("#ladCap").textContent=`${L.length} bậc × 2 mật độ (normal, dense) × (4 seed tuning + 4 seed eval). Runner chọn theo HOTA tuning ở normal. ${S.br==="robot"?"Bậc 4 và 5 cùng đứng trên bậc 3; bậc 6 = cả hai.":"Bậc 5 là bậc kiểm chứng: cấu hình đầy đủ nhưng bỏ Mahalanobis."}`;
-    const r=L[sel];$("#ladInfo").innerHTML=`<span class="lbl">Bậc ${sel+1} · ${esc(r[0])}</span><p class="small muted" style="margin:0">Khoá đổi so với cấu hình chọn ở A:</p><pre class="term nocopy" style="margin:.3em 0">${esc(r[1])}</pre><p>${r[2]}</p><div class="callout"><b class="k">Đoán trước</b><span class="small">${r[3]}</span></div><p class="small muted" style="margin:.5em 0 0">Báo cáo: bậc tăng HOTA nhiều nhất (eval) và cơ chế; Hungarian so với greedy chênh bao nhiêu và vì sao chỉ chừng đó; dense có đổi kết luận không.</p>`}
+    const r=L[sel];$("#ladInfo").innerHTML=`<span class="lbl">Bậc ${sel+1} · ${esc(r[0])}</span><p class="small muted" style="margin:0">Khoá đổi so với cấu hình chọn ở A:</p><pre class="term nocopy" style="margin:.3em 0">${esc(r[1])}</pre><p>${r[2]}</p><div class="callout"><b class="k">Đoán trước</b><span class="small">${r[3]}</span></div><p class="small muted" style="margin:.5em 0 0">Báo cáo: cặp chỉ khác một thành phần tăng HOTA nhiều nhất (eval) và cơ chế; Hungarian so với greedy chênh bao nhiêu và vì sao chỉ chừng đó; dense có đổi kết luận không.</p>`}
   onState(draw)})();
 
 /* ================= experiment C lifecycle timeline ================= */
@@ -1809,10 +1814,10 @@ Cài đặt OK. TODO 'chưa làm' là bình thường lúc mới bắt đầu: v
     const g=k=>k in ov?ov[k]:null;
     if(g("high")!=null&&g("high")>1||g("low")!=null&&g("low")>1||g("new_thresh")!=null&&g("new_thresh")>1||g("min_iou")!=null&&g("min_iou")>1)msgs.push(["w","Điểm và IoU nằm trong [0, 1]: giá trị > 1 tắt hẳn phần đó."]);
     if(g("low")!=null&&g("low")>=fld("high")[2]&&!ks.includes("high"))msgs.push(["w",`low ≥ high mặc định: tầng 2 của ByteTrack không còn detection nào.`]);
-    if(g("reid_memory")>0&&!ks.includes("appearance"))msgs.push(["w","reid_memory cần appearance = true (khoá phụ hợp lệ). Thêm khoá appearance."]);
+    if(g("reid_memory")>0&&!ks.includes("appearance"))msgs.push(["w","reid_memory cần appearance = true. Thêm khóa phụ appearance nếu C chưa bật ngoại hình."]);
     if(g("oru")===true||g("reid_memory")>0)msgs.push(["w","Khoá bonus: nếu hàm bonus chưa làm, D sẽ dừng với NotImplementedError."]);
     if(ks.includes("euclid_gate")&&!ks.includes("cost"))msgs.push(["w","euclid_gate chỉ có tác dụng khi cost = euclid. Cấu hình C của bạn đang dùng cost nào?"]);
-    if(ks.length>1)msgs.push(["w","Hai khoá: D chấm \"đúng một thay đổi chính\". Khoá thứ hai chỉ hợp lệ khi cần để bật khoá chính (appearance cho reid_memory, cost cho euclid_gate)."]);
+    if(ks.length>1)msgs.push(["w","Hai khoá: D chấm \"đúng một thay đổi chính\". Chỉ thêm một khóa phụ nếu cấu hình C chưa có điều kiện cần (appearance cho reid_memory, cost cho euclid_gate)."]);
     const lab=$("#dLab").value.trim();if(!/^[A-Za-z0-9_-]{1,32}$/.test(lab)||lab==="C-chosen"){msgs.push(["e","--label cần 1–32 ký tự chữ, số, '-' hoặc '_' (khác 'C-chosen'), ví dụ --label q-thap"]);bad=true}
     if(!bad&&!msgs.some(m=>m[0]==="w"))msgs.push(["o","Hợp lệ theo đúng luật của runner (read_overrides)."]);else if(!bad)msgs.unshift(["o","Runner sẽ nhận tệp này. Đọc các lưu ý:"]);
     $("#dMsg").innerHTML=msgs.map(([c,t])=>`<div class="${c}">${c==="e"?"✗":c==="w"?"!":"✓"} ${esc(t)}</div>`).join("");
@@ -1825,13 +1830,13 @@ Cài đặt OK. TODO 'chưa làm' là bình thường lúc mới bắt đầu: v
 /* ================= report ================= */
 (function(){const RUB=[["1 · TODO qua test",30,"x",{robot:"8 TODO × 3.75. Một TODO được điểm khi mọi test <code>-k todoN</code> qua.",av:"7 TODO: TODO 1–6 mỗi cái 4, TODO 7 được 6. Một TODO được điểm khi mọi test <code>-k todoN</code> qua."},"<code>python -m pytest -q tests</code>, verifier mục 1"],
     ["2 · A, B, C",15,"s3",{both:"Mỗi thí nghiệm 5: dự đoán trước (≥ 40 ký tự, có cơ chế), kết quả máy sinh, và báo cáo đối chiếu dự đoán với số."},"<code>results.json</code>, <code>runs.csv</code>, báo cáo"],
-    ["3 · D (mở)",15,"s4",{both:"5: giả thuyết rõ, ghi trước. 5: đúng một thay đổi chính, thử trên tuning, rồi <code>D --final</code> một lần, báo eval cả normal và dense. 5: kết luận trung thực, có cơ chế, dùng diagnose hoặc trình xem làm bằng chứng. Không cải thiện vẫn đủ điểm nếu lý giải đúng."},"<code>results/D.csv</code>, báo cáo"],
+    ["3 · D (mở)",15,"s4",{both:"5: giả thuyết rõ, ghi trước. 5: một thay đổi chính, kèm một khóa phụ nếu C chưa có điều kiện cần. Thử tuning rồi chạy <code>D --final</code> một lần, báo eval cả normal và dense. 5: kết luận trung thực, có cơ chế, dùng diagnose hoặc trình xem làm bằng chứng. Không cải thiện vẫn đủ điểm nếu lý giải đúng."},"<code>results/D_tuning.csv</code>, <code>results/D.csv</code>, báo cáo"],
     ["4 · Báo cáo",30,"s5",{both:"Bộ lọc 8 · Liên kết 8 · Lỗi còn lại 8 · Metric 6 (xem cột giữa)."},"<code>report/individual/&lt;MSSV&gt;_&lt;HoTen&gt;.md</code>"],
-    ["5 · Tái lập",10,"s0",{both:"<code>python verify.py --mssv MSSV --rerun</code> không còn FAIL. WARN ngưỡng không trừ điểm ở mục này."},"đầu ra verifier"]];
+    ["5 · Tái lập",10,"s0",{both:"<code>python verify.py --mssv MSSV --rerun</code> không còn FAIL. Lệnh đối chiếu A–C, mọi lượt D tuning và eval của cấu hình chốt. WARN ngưỡng không trừ điểm ở mục này."},"đầu ra verifier"]];
   let sel=3;function rub(){const host=$("#rub");host.innerHTML="";RUB.forEach((r,i)=>{const b=h(`<button type="button" style="flex:${r[1]};background:var(--${r[2]})">${r[1]}<br><span style="font-weight:500">${r[0].split("·")[1]}</span></button>`);b.classList.toggle("on",i===sel);b.onclick=()=>{sel=i;rub()};host.appendChild(b)});
-    const r=RUB[sel];$("#rubInfo").innerHTML=`<span class="lbl" style="color:var(--${r[2]})">${r[0]} · ${r[1]} điểm</span><p class="small">${r[3][S.br]||r[3].both}</p><p class="small muted">Bằng chứng: ${r[4]}</p><p class="small muted" style="margin-top:.6em">Bonus tối đa +10, điểm cuối ≤ 100. <b>Trần 60</b> khi số không khớp bản chạy lại, chọn cấu hình trên eval, dự đoán ghi sau hoặc bị sửa tay, hoặc sửa tệp given.</p>`}
+    const r=RUB[sel];$("#rubInfo").innerHTML=`<span class="lbl" style="color:var(--${r[2]})">${r[0]} · ${r[1]} điểm</span><p class="small">${r[3][S.br]||r[3].both}</p><p class="small muted">Bằng chứng: ${r[4]}</p><p class="small muted" style="margin-top:.6em">Bonus kỹ thuật và điểm nhánh phụ dùng chung trần +10. Điểm cuối ≤ 100. <b>Trần 60</b> khi số không khớp bản chạy lại, chọn cấu hình trên eval, dự đoán ghi sau hoặc bị sửa tay, hoặc sửa tệp given.</p>`}
   const SEC=br=>[["1","TODO",null,"dòng cuối pytest; TODO khó nhất và lỗi đầu tiên bạn mắc (điểm ở mục 1 rubric)"],["2","Bộ lọc · A","8","Q, R chọn thế nào? NIS (cặp đã ghép) so với "+(br==="av"?"2":"4")+"; hai ô cùng tỉ lệ q / r: HOTA và NIS có đổi, vì sao?"],
-    ["3","Liên kết · B","8","bậc tăng HOTA nhiều nhất (eval) và cơ chế; Hungarian − greedy bao nhiêu, vì sao chỉ chừng đó; dense có đổi kết luận?"],["4","Vòng đời · C",null,"cấu hình chọn; FP và IDSW so với mặc định (eval); đánh đổi"],
+    ["3","Liên kết · B","8","cặp chỉ khác một thành phần tăng HOTA nhiều nhất (eval) và cơ chế; Hungarian − greedy bao nhiêu, vì sao chỉ chừng đó; dense có đổi kết luận?"],["4","Vòng đời · C",null,"cấu hình chọn; FP và IDSW so với mặc định (eval); đánh đổi"],
     ["5","Lỗi còn lại","8","bảng diagnose ("+(br==="av"?"swap_0gap / gap_2_10 / gap_11plus / bike / pair_bikes / after_occlusion":"swap_0gap / gap_2_29 / reentry_30plus / while_turning / lookalike")+"); một sự kiện (seed, giây, ID cũ → mới) xem bằng trình xem; còn thiếu thông tin gì"],
     ["6","Thí nghiệm D",null,"giả thuyết, các lần thử tuning, JSON, bảng C-chosen vs của bạn (tuning + eval, normal + dense), kết luận"],["7","Metric","6","một chỗ MOTA và IDF1 (hoặc HOTA) kể hai câu chuyện khác nhau, và vì sao"],["8","Bonus","+10",br==="av"?"oru_reupdate: đo, và vì sao giúp hoặc không (quãng bị che dài bao nhiêu bước?)":"reid_lookup: đo IDSW, IDF1, HOTA; soi hai người mặc giống nhau"]];
   const CHK=["Họ tên, MSSV, nhánh, cách dùng AI","Dòng cuối của pytest","Dự đoán A, B, C, D chép nguyên văn từ results.json","Mỗi con số ghi metric, split, mật độ, cách tổng hợp","NIS của ô chọn so với số chiều phép đo","Hai ô cùng tỉ lệ q / r trên lưới A","Bảng B đủ mọi bậc, normal + dense (eval)","Hungarian − greedy: bao nhiêu, vì sao chỉ chừng đó","C: FP và IDSW so với mặc định","Bảng diagnose + một sự kiện cụ thể có seed, giây, ID","D: một thay đổi chính, --final một lần, normal + dense","Một chỗ MOTA và IDF1 / HOTA khác chuyện","Không còn <!-- điền --> nào"];
@@ -1841,6 +1846,8 @@ Cài đặt OK. TODO 'chưa làm' là bình thường lúc mới bắt đầu: v
 
 /* ================= verify decoder ================= */
 (function(){const RULES=[
+  [/thiếu src\/.*\/solution\.py/,"Thiếu tệp lời giải.","Khôi phục solution.py từ bản đã lưu trong đúng thư mục nhánh."],
+  [/results\/runs\.csv.*(?:định dạng|đọc được)|thiếu results\/runs\.csv/,"Nhật ký chạy thiếu hoặc sai định dạng.","Khôi phục results/runs.csv do runner sinh. Dòng FAIL nêu cột hoặc dòng bị lỗi nếu có."],
   [/không thấy LOCKED\.sha256/,"Tệp kiểm tệp given đã mất.","Lấy lại <code>LOCKED.sha256</code> từ repo gốc (đừng tự tạo). Không xoá tệp này."],
   [/LOCKED\.sha256 chỉ có/,"LOCKED.sha256 bị sửa.","Khôi phục từ repo gốc: <code>git checkout upstream/main -- LOCKED.sha256</code> hoặc tải lại tệp."],
   [/tệp given bị sửa hoặc thiếu/,"Bạn (hoặc editor) đã sửa một tệp given.","Khôi phục từng tệp được liệt kê từ repo gốc. Chỉ viết giữa <code># >>> TODO n</code> và <code># <<< TODO n</code> trong solution.py. Sửa tệp given là trần 60. Kiểm cả xuống dòng: tệp text phải giữ LF."],
@@ -1858,12 +1865,15 @@ Cài đặt OK. TODO 'chưa làm' là bình thường lúc mới bắt đầu: v
   [/solution\.py đã đổi sau khi chạy/,"Bạn sửa solution.py sau khi chạy thí nghiệm.","Chạy <code>verify.py --rerun</code>: nếu số khớp thì ổn. Nếu không, chạy lại các thí nghiệm được liệt kê rồi cập nhật số trong báo cáo."],
   [/chưa có thí nghiệm D/,"Chưa thử D lần nào.","Xem trang D: <code>predict D</code>, rồi <code>D --config … --label …</code>."],
   [/D chưa chạy --final/,"D mới có tuning.","Chọn một nhãn, chạy <code>D --final --label …</code> đúng một lần."],
-  [/results\/D\.csv thiếu dòng/,"D.csv bị sửa.","Không sửa tay. Eval của D chỉ chạy một lần, nên giữ nguyên tệp do runner sinh (khôi phục từ git)."],
-  [/chưa chạy diagnose/,"Thiếu tệp diagnose cho báo cáo mục 5.","Chạy <code>run_lab.py diagnose --mssv …</code>."],
+  [/results\/D(_tuning)?\.csv/,"Thiếu hoặc sai tệp CSV của D.","Kiểm tra lại các tệp do runner sinh. Nếu đã chốt D, khôi phục tệp từ bản lưu hoặc báo Coach."],
+  [/results\/diagnose_tuning|tệp diagnose/,"Thiếu hoặc lệch tệp diagnose cho báo cáo mục 5.","Chạy <code>run_lab.py diagnose --mssv …</code> để sinh lại cả hai tệp. Nếu 0 sự kiện, tệp sự kiện vẫn có tiêu đề."],
+  [/results\/[ABC]\.csv/,"CSV của A, B hoặc C thiếu hoặc sai.","Chạy lại thí nghiệm liên quan để runner sinh tệp đúng. Đọc tên tệp và dòng trong thông báo."],
   [/eval của cấu hình chọn ở/,"Chỉ số eval dưới ngưỡng khuyến nghị.","WARN này không trừ điểm tái lập. Giữ nguyên số máy sinh, giải thích trong báo cáo vì sao (diagnose giúp)."],
   [/thiếu report\/individual/,"Chưa có báo cáo đúng tên.","Tên tệp phải là <code>report/individual/&lt;MSSV&gt;_&lt;HoTen&gt;.md</code>, cùng MSSV với --mssv."],
   [/gần như trống/,"Báo cáo quá ngắn.","Điền các mục theo mẫu; xem trang Báo cáo."],
   [/còn \d+ chỗ '<!-- điền -->'/,"Còn chỗ chưa điền trong báo cáo.","Thay mọi <code>&lt;!-- điền --&gt;</code> (mục 8 bonus: xoá nếu không làm)."],
+  [/thiếu hoặc sai tệp JSON cấu hình D/,"Cấu hình D thiếu hoặc đã đổi.","Khôi phục đúng tên và nội dung JSON trong configs/ của nhãn đã chốt."],
+  [/^D không tái lập được/,"Kết quả D lệch bản chạy lại.","Đối chiếu cấu hình, solution.py và kết quả do runner sinh. Nếu đã chốt D, trao đổi với Coach trước khi thay đổi bài."],
   [/không tái lập được/,"Số trong results.json không khớp bản chạy lại.","Thường do sửa solution.py sau khi chạy. Chạy lại thí nghiệm đó, rồi cập nhật mọi số trong báo cáo. Không khớp là điều kiện trần 60."],
   [/lệch rất nhỏ khi chạy lại/,"Lệch rất nhỏ do khác máy hoặc thư viện số học.","Không cần sửa. Ghi platform (python, numpy, hệ điều hành) trong báo cáo."],
   [/D không chạy lại được/,"Cấu hình D không chạy lại được.","Thường do khoá bonus chưa làm hoặc solution.py đổi. Đọc lỗi kèm theo."]];
@@ -1878,15 +1888,14 @@ Cài đặt OK. TODO 'chưa làm' là bình thường lúc mới bắt đầu: v
   OK    dự đoán A ghi trước lần chạy đầu (1 lần chạy)
   FAIL  dự đoán C không đứng trước lần chạy C đầu tiên trong runs.csv
   WARN  solution.py đã đổi sau khi chạy A: dùng --rerun để chứng minh số vẫn khớp
-  WARN  D chưa chạy --final (eval một lần cho thay đổi bạn chọn)
+  FAIL  D chưa chạy --final (eval một lần cho thay đổi bạn chọn)
 3. Ngưỡng (WARN, không phải FAIL)
   WARN  IDF1 eval của cấu hình chọn ở C = … (ngưỡng >= …)
 4. Báo cáo
   WARN  báo cáo còn 6 chỗ '<!-- điền -->'
-5. Chạy lại (tái lập)
-  FAIL  A không tái lập được: q 0.6 · r 0.06 HOTA: nộp … ≠ chạy lại … (+3 chỗ khác)
+5. Chạy lại (tái lập): sửa các dòng FAIL rồi chạy lại lệnh.
 
-Kết quả: 2 FAIL · 4 WARN · 6 OK`;
+Kết quả: 2 FAIL · 3 WARN · 6 OK`;
   function decode(){const raw=$("#vfIn").value;const out=$("#vfOut");if(!raw.trim()){out.innerHTML=`<p class="small muted">Dán đầu ra, hoặc bấm "ví dụ đầu ra". Thứ tự sửa: <b>FAIL</b> trước (mục 1 Code → 2 Kết quả → 5 Tái lập), rồi viết báo cáo, rồi chạy lại verify.</p>`;return}
     const items=[];let f=0,w=0,o=0;raw.split(/\r?\n/).forEach(l=>{const m=l.match(/^\s*(OK|WARN|FAIL)\s+(.*)$/);if(!m)return;const[,sev,msg]=m;if(sev==="OK"){o++;return}sev==="FAIL"?f++:w++;
       const r=RULES.find(([re])=>re.test(msg));items.push({sev,msg,t:r?r[1]:"Dòng lạ.",d:r?r[2]:"Đọc kỹ thông báo; nếu không rõ, hỏi Coach kèm toàn bộ đầu ra."})});
@@ -1899,7 +1908,7 @@ Kết quả: 2 FAIL · 4 WARN · 6 OK`;
 (function(){seg($("#snLvl"),[["L3","L3"],["L4","L4"]],S.lvl,k=>{S.lvl=k;store.set("lvl",k);refresh()});
   const nm=$("#snName");nm.value=store.get("name","");nm.addEventListener("input",()=>{store.set("name",nm.value);render()});
   const clean=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").split(/[^A-Za-z0-9]+/).filter(Boolean).map(w=>w[0].toUpperCase()+w.slice(1)).join("");
-  function render(){const n=clean(nm.value)||"HoVaTen";$("#snRepo").textContent=`K5-${S.lvl}-Track4-DAY23-${n}-${M()}-${S.br.toUpperCase()}`;$("#snRep").textContent=`report/individual/${M()}_${n}.md`;
+  function render(){const n=clean(nm.value)||"HoVaTen";$("#snRepo").textContent=`K5-${S.lvl}-Track4-DAY23-${n}-${M()}-StateEstimationTracking-${S.br.toUpperCase()}`;$("#snRep").textContent=`report/individual/${M()}_${n}.md`;
     const pkg=S.br==="av"?"av_lab":"robot_lab";const files=[`${pkg}/solution.py`,"results.json","results/A.csv · B.csv · C.csv","results/D_tuning.csv · D.csv","results/runs.csv","results/diagnose_tuning.csv","results/diagnose_tuning_events.csv","configs/<tệp D của bạn>.json"];
     $("#snFiles").innerHTML=files.map((f,i)=>`<label class="check"><input type="checkbox" data-ck="file-${S.br}-${i}"${ck["file-"+S.br+"-"+i]?" checked":""}><span><code style="white-space:normal">${esc(f)}</code></span></label>`).join("")+`<p class="small muted" style="margin:.4em 0 0">Không commit <code>results/view_*.html</code> (nặng vài MB). Ảnh cho báo cáo: <code>report/individual/img/</code>, mỗi ảnh &lt; 500 KB.</p>`;
     $$("#snFiles input").forEach(x=>x.onchange=()=>{ck[x.dataset.ck]=x.checked;store.set("ck",ck);tocCounts();clockTick()})}

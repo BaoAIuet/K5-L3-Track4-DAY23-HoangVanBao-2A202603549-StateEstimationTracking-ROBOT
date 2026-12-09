@@ -41,12 +41,13 @@
     #verify .vl .src{font:calc(var(--u)*.85) var(--f-mono);color:var(--ink3);display:block;margin-bottom:.2em;word-break:break-word}
     #verify .vout{overflow:auto;min-height:0;flex:1}
   </style>
-  <div class="head"><div><div class="kick"><b>21</b>Tái lập · 10 điểm<span class="clk">2:30 → bấm trước khi viết báo cáo</span></div>
+  <div class="head"><div><div class="kick"><b>21</b>Tái lập · 10 điểm<span class="clk">2:30 · chạy khi đã có đủ tệp và báo cáo</span></div>
     <h2>Dán đầu ra của verify. Mỗi dòng FAIL / WARN được giải nghĩa kèm việc cần làm.</h2></div></div>
   <div class="body c2">
     <div class="col">
       <pre class="term">$ cd src/<i class="bdir">robot</i>
 $ python verify.py --mssv <i class="ms">MSSV</i> --rerun</pre>
+      <p class="small muted">Lệnh đối chiếu từng dòng CSV A–C, mọi lượt D tuning và eval của nhãn đã chốt ở cả hai mật độ. Nếu thiếu tệp hoặc CSV sai định dạng, dòng FAIL chỉ rõ tệp cần kiểm tra.</p>
       <textarea class="txt" id="vfIn" spellcheck="false" placeholder="Dán toàn bộ đầu ra của verify.py vào đây (chỉ xử lý trong trình duyệt)"></textarea>
       <div class="btns"><button class="btn ghost" id="vfSample" type="button">ví dụ đầu ra</button><button class="btn ghost" id="vfClear" type="button">xoá</button><span class="small muted">FAIL = phải sửa · WARN = giải thích trong báo cáo</span></div>
     </div>
@@ -67,7 +68,9 @@ $ python verify.py --mssv <i class="ms">MSSV</i> --rerun</pre>
         <span class="muted">Họ tên</span><input class="txt" id="snName" type="text" placeholder="Nguyễn Văn An" spellcheck="false">
       </div>
       <div class="card"><div class="rn" id="snRepo"></div><p class="small muted" style="margin:.3em 0 0">Họ tên viết liền, không dấu. Báo cáo: <code id="snRep"></code></p></div>
-      <pre class="term">$ git add src/<i class="bdir">robot</i> report/individual
+      <p class="small muted">Nếu đang ở thư mục nhánh sau khi chạy verifier, quay về gốc repo trước khi chạy <code>git add</code>.</p>
+      <pre class="term">$ cd ../..     <span class="d"># từ src/av hoặc src/robot</span>
+$ git add src/<i class="bdir">robot</i> report/individual
 $ git status    <span class="d"># kiểm: không có view_*.html, không có .venv</span>
 $ git commit -m "Day 23 <i class="bup">ROBOT</i>"
 $ git push origin HEAD</pre>
@@ -83,14 +86,14 @@ $ git push origin HEAD</pre>
         <label class="check"><input type="checkbox" data-ck="sub-2"><span>Nộp URL vào mục Day 23 Track 4 trên LMS theo thông báo của Key Coach</span></label>
         <label class="check"><input type="checkbox" data-ck="sub-3"><span>Không có token, mật khẩu, khoá API trong repo</span></label>
       </div>
-      <div class="callout"><b class="k">Làm cả hai nhánh?</b><span class="small">Cùng fork, cùng MSSV, cùng tệp báo cáo. Chạy verify ở <b>cả hai</b> thư mục, thêm mục <code># Nhánh phụ</code> ở cuối báo cáo. Xem trang cuối.</span></div>
+      <div class="callout"><b class="k">Làm cả hai nhánh?</b><span class="small">Cùng fork, cùng MSSV và tệp báo cáo. Thêm mục <code># Nhánh phụ</code> ở cuối báo cáo, chạy verifier ở <b>cả hai</b> thư mục và thêm cả hai thư mục nhánh khi commit.</span></div>
     </div>
   </div>
 </section>
 
 <section class="board" id="bonus" data-sec="s5" data-group="Báo cáo và nộp" data-title="Bonus, nhánh phụ, đọc thêm" style="--c:var(--k);--ct:var(--kt)">
-  <div class="head"><div><div class="kick"><b>23</b>Tuỳ chọn · sau khi nhánh chính không còn FAIL</div>
-    <h2>Còn thời gian? Một bonus của nhánh, hoặc chạy nhánh kia để so sánh.</h2></div></div>
+  <div class="head"><div><div class="kick"><b>23</b>Tuỳ chọn · bonus kỹ thuật chọn trước khi chốt D</div>
+    <h2>Thử bonus trong D tuning hoặc làm thêm nhánh còn lại.</h2></div></div>
   <div class="body c3">
     <div class="col">
       <div class="card rb"><span class="lbl">Bonus Robot · +10 · reid_lookup</span>
@@ -101,15 +104,15 @@ $ git push origin HEAD</pre>
         <p class="small">Sau một quãng bị che, quay lại trạng thái ngay sau lần update cuối và chạy lại từng bước với phép đo ảo nằm trên đoạn thẳng nối phép đo cũ và mới.</p>
         <p class="small">Bật trong D: <code>{"oru": true}</code>. Đo trên tuning và eval; gợi ý: quãng bị che thực tế dài bao nhiêu bước?</p>
         <pre class="term">$ python -m pytest -q tests -k bonus</pre></div>
-      <p class="small muted">Bonus tối đa +10; điểm cuối không quá 100.</p>
+      <p class="small muted">Điểm bonus kỹ thuật và điểm nhánh phụ cộng lại tối đa +10.</p>
     </div>
     <div class="col">
       <div class="card"><span class="lbl">Nhánh phụ · tối đa +10</span>
         <table class="mini"><tr><th>Mục</th><th>Điểm</th></tr>
           <tr><td><code>verify.py --rerun</code> ở nhánh phụ không còn FAIL</td><td class="n">5</td></tr>
           <tr><td>Mục <code># Nhánh phụ</code> cuối báo cáo, số khớp tệp kết quả</td><td class="n">3</td></tr>
-          <tr><td>Một đoạn: vì sao thang B của hai nhánh tăng ở những bậc khác nhau (trích ít nhất một số mỗi nhánh)</td><td class="n">2</td></tr></table>
-        <p class="small muted" style="margin:.4em 0 0">Chỉ xét khi nhánh chính không còn FAIL. Điểm cuối = min(100, nhánh chính + điểm cộng).</p>
+          <tr><td>So sánh cặp B cải thiện nhất ở mỗi nhánh, giữ các thành phần khác cố định (trích ít nhất một số mỗi nhánh)</td><td class="n">2</td></tr></table>
+        <p class="small muted" style="margin:.4em 0 0">Chỉ xét khi nhánh chính không còn FAIL. Điểm cộng = min(10, bonus kỹ thuật + điểm nhánh phụ). Điểm cuối = min(100, điểm cơ bản nhánh chính + điểm cộng).</p>
         <button class="btn ghost" id="swapBr" type="button" style="margin-top:.5em">Xem hướng dẫn cho nhánh <span class="other">AV</span> →</button></div>
     </div>
     <div class="col">

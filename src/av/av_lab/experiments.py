@@ -16,6 +16,7 @@ BRANCH = "av"
 HERE = Path(__file__).resolve().parents[1]
 SOLUTION = "av_lab/solution.py"
 DENSITIES = ("normal", "dense")
+DIAGNOSE_EVENT_COLUMNS = ("t_s", "actor", "kind", "old_id", "new_id", "gap_steps", "pair_bike", "after_occlusion")
 CHOICES = {"assoc": ("hungarian", "greedy"), "cost": ("mahalanobis", "euclid")}
 SUMMARY_KEYS = ["HOTA", "AssA", "IDF1", "MOTA", "IDSW", "FP", "RMSE_pos", "NIS_mean"]
 

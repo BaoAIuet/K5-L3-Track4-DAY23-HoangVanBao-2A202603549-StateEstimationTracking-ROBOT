@@ -17,12 +17,13 @@ BRANCH = "robot"
 HERE = Path(__file__).resolve().parents[1]
 SOLUTION = "robot_lab/solution.py"
 DENSITIES = ("normal", "dense")
+DIAGNOSE_EVENT_COLUMNS = ("t_s", "person", "old_id", "new_id", "gap_frames", "turning", "lookalike")
 CHOICES = {"assoc": ("hungarian", "greedy")}
 SUMMARY_KEYS = ["HOTA", "DetA", "AssA", "IDF1", "MOTA", "IDSW", "FP", "NIS_mean"]
 
 # A · process noise q (sigma_a = q * h) × measurement noise r (sigma = r * h). Default first.
 _A = [(0.6, 0.06)] + [(q, r) for r in (0.015, 0.03, 0.06) for q in (0.3, 0.6, 1.2, 2.4) if (q, r) != (0.6, 0.06)]
-# B · association ladder, each rung adds one idea (selection on "normal"; "dense" rows are for the report)
+# B · first compare assignment and ByteTrack, then compare ReID and CMC with the same ByteTrack baseline.
 _B = [("IoU · greedy · 1 tầng", {"assoc": "greedy", "byte": False}),
       ("IoU · Hungarian · 1 tầng", {"byte": False}),
       ("+ ByteTrack 2 tầng", {}),

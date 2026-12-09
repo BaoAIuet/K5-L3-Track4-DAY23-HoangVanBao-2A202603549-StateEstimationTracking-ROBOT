@@ -19,7 +19,7 @@
       <span class="lbl">Dán một dòng của diagnose_tuning_events.csv</span>
       <textarea class="txt" id="dgLine" spellcheck="false"></textarea>
       <div class="card" id="dgOut" style="flex:1"></div>
-      <div class="todo"><label class="check"><input type="checkbox" data-ck="diag-1"><span>Có <code>results/diagnose_tuning.csv</code> và tệp sự kiện</span></label><label class="check"><input type="checkbox" data-ck="diag-2"><span>Chọn một sự kiện cụ thể cho báo cáo mục 5</span></label></div>
+      <div class="todo"><label class="check"><input type="checkbox" data-ck="diag-1"><span>Có <code>results/diagnose_tuning.csv</code> và tệp sự kiện</span></label><label class="check"><input type="checkbox" data-ck="diag-2"><span>Chọn một sự kiện cho báo cáo mục 5. Nếu có 0 sự kiện, nộp tệp chỉ có tiêu đề và phân tích một tình huống có nguy cơ đổi ID trong trình xem</span></label></div>
     </div>
   </div>
 </section>
@@ -83,10 +83,12 @@
     #expD .flow b{display:block;font-family:var(--f-mono);font-size:1em;color:var(--c)}
   </style>
   <div class="head"><div><div class="kick"><b>19</b>Thí nghiệm D (mở)<span class="clk">2:15 → 2:30 · 15′</span></div>
-    <h2>Một giả thuyết, một khoá. Thử trên tuning bao nhiêu lần cũng được. <code>--final</code> một lần.</h2></div></div>
+    <h2>Một giả thuyết, một thay đổi chính. Thử trên tuning rồi chạy <code>--final</code> một lần.</h2>
+    <p class="lede">Dùng tên tệp riêng khi thử cấu hình khác. Giữ tệp JSON của nhãn sẽ chốt trong <code>configs/</code>. Nếu làm <a href="#bonus" data-go="bonus">bonus kỹ thuật</a>, thử và chọn cấu hình bonus trước khi chốt.</p></div></div>
   <div class="body c112">
     <div class="col">
-      <span class="lbl">1 · Chọn một khoá của Config</span>
+      <span class="lbl">1 · Chọn thay đổi chính trong Config</span>
+      <p class="small muted">Thêm một khóa phụ nếu cấu hình C chưa có điều kiện cần để thay đổi chính hoạt động.</p>
       <div class="keys" id="dKeys"></div>
       <div class="card small" id="dKeyInfo"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6em">
